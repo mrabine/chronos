@@ -7,7 +7,7 @@ inherit image chronos-rootfs-postcommands chronos-testimage
 addtask do_generate_package_index before do_image_qa after do_rootfs
 
 python do_generate_package_index() {
-    from oe.rootfs import generate_index_files
+    from oe.package_manager import generate_index_files
     generate_index_files(d)
 }
 

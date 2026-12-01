@@ -11,8 +11,6 @@ BRANCH = "v${@'.'.join(d.getVar('PV').split('.')[0:2])}.x"
 SRC_URI = "git://github.com/openucx/ucc;branch=${BRANCH};protocol=https"
 SRCREV = "87ee888b78d12d797ac8288c8214c7cb86c8bd8c"
 
-S = "${WORKDIR}/git"
-
 EXTRA_OECONF = "\
     --with-ucx=${STAGING_DIR_TARGET}/usr \
     --disable-doxygen-doc \

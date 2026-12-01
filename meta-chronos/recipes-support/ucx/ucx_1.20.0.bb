@@ -11,8 +11,6 @@ BRANCH = "v${@'.'.join(d.getVar('PV').split('.')[0:2])}.x"
 SRC_URI = "git://github.com/openucx/ucx;branch=${BRANCH};protocol=https"
 SRCREV = "4b7a6ca8410f9cea0e15857233ecfeefdd863dde"
 
-S = "${WORKDIR}/git"
-
 EXTRA_OECONF = "\
     --with-rc \
     --with-ud \

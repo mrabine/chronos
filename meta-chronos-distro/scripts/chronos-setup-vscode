@@ -29,7 +29,7 @@ mkdir -p "$VSCODEDIR"
 cat <<EOMsettings > "$VSCODE_SETTINGS"
 {
     "bitbake.parseOnSave": false,
-    "bitbake.pathToBitbakeFolder": "\${workspaceFolder}/poky/bitbake",
+    "bitbake.pathToBitbakeFolder": "\${workspaceFolder}/bitbake",
     "bitbake.pathToEnvScript": "\${workspaceFolder}/meta-chronos-distro/chronos-init-build-env",
     "bitbake.pathToBuildFolder": "$ws_builddir",
     "bitbake.commandWrapper": "",

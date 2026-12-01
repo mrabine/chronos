@@ -10,10 +10,10 @@ inherit module
 SRC_URI = "git://github.com/hpc/xpmem;branch=master;protocol=https"
 SRCREV = "3bcab55479489fdd93847fa04c58ab16e9c0b3fd"
 
-S = "${WORKDIR}/git/kernel"
+S = "${UNPACKDIR}/${BP}/kernel"
 
 do_configure() {
-    cd ${WORKDIR}/git
+    cd ${UNPACKDIR}/${BP}
 
     if [ ! -f configure ]; then
         ./autogen.sh

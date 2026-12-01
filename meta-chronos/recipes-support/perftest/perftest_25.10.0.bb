@@ -11,8 +11,6 @@ inherit autotools pkgconfig
 SRC_URI = "git://github.com/linux-rdma/perftest;branch=master;protocol=https"
 SRCREV = "8a1d3d7234add23fe006b2ff51d650ff022077a8"
 
-S = "${WORKDIR}/git"
-
 EXTRA_OECONF = "--disable-static"
 
 FILES:${PN} = "${bindir}/*"

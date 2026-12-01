@@ -14,7 +14,6 @@ RDEPENDS:${PN} = "base-files"
 SRC_URI = "git://github.com/initng/initng.git;branch=master;protocol=https"
 SRCREV = "a54d7757490202be4074a05bf8338de2965b5219"
 
-S = "${WORKDIR}/git"
 B = "${WORKDIR}/build"
 
 SRC_URI += " \
@@ -68,7 +67,7 @@ do_install() {
     chmod 0755 ${D}${base_libdir}/*.so*
     install -d -m 0755 ${D}/${sysconfdir}/initng
     install -d -m 0770 -g initng ${D}/${sysconfdir}/initng/runlevel
-    install -m 0750 -g initng ${WORKDIR}/default ${D}/${sysconfdir}/initng/runlevel
+    install -m 0750 -g initng ${UNPACKDIR}/default ${D}/${sysconfdir}/initng/runlevel
     ln -snf preinit ${D}${base_sbindir}/init
 }
 

@@ -19,10 +19,10 @@ SRC_URI += " \
 do_install:append() {
     if ${@bb.utils.contains('DISTRO_FEATURES','initng','true','false',d)}; then
         install -d ${D}${initng_daemon_dir}
-        install -m 0755 ${WORKDIR}/daemon/mdev ${D}${initng_daemon_dir}/mdev
-        install -m 0755 ${WORKDIR}/daemon/syslogd ${D}${initng_daemon_dir}/syslogd
-        install -m 0755 ${WORKDIR}/daemon/klogd ${D}${initng_daemon_dir}/klogd
-        install -m 0755 ${WORKDIR}/daemon/getty ${D}${initng_daemon_dir}/getty
+        install -m 0755 ${UNPACKDIR}/daemon/mdev ${D}${initng_daemon_dir}/mdev
+        install -m 0755 ${UNPACKDIR}/daemon/syslogd ${D}${initng_daemon_dir}/syslogd
+        install -m 0755 ${UNPACKDIR}/daemon/klogd ${D}${initng_daemon_dir}/klogd
+        install -m 0755 ${UNPACKDIR}/daemon/getty ${D}${initng_daemon_dir}/getty
         baud=$(echo "${SERIAL_CONSOLES}" | awk '{print $1}' | cut -d';' -f1)
         cons=$(echo "${SERIAL_CONSOLES}" | awk '{print $1}' | cut -d';' -f2)
         sed -i -e "s,@SERIAL_BAUD@,$baud,g" ${D}${initng_daemon_dir}/getty

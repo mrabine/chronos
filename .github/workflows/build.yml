@@ -85,7 +85,7 @@ jobs:
         run: |
           source ./meta-chronos-distro/chronos-init-build-env
           if [ "${{ inputs.release }}" = "true" ]; then
-            echo "EXTRA_IMAGE_FEATURES:remove = \"debug-tweaks chronos-debug\"" >> conf/local.conf
+            echo "EXTRA_IMAGE_FEATURES:remove = \"allow-empty-password allow-root-login empty-root-password post-install-logging chronos-debug\"" >> conf/local.conf
           fi
 
       - name: Build Image

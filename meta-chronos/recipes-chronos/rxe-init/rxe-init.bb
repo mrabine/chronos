@@ -10,7 +10,7 @@ inherit allarch
 
 do_install() {
     install -d ${D}${initng_system_dir}
-    install -m 0755 ${WORKDIR}/system/rxe ${D}${initng_system_dir}/rxe
+    install -m 0755 ${UNPACKDIR}/system/rxe ${D}${initng_system_dir}/rxe
 }
 
 inherit initng
