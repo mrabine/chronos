@@ -1,3 +1,5 @@
+Upstream-Status: Inactive-Upstream [initng upstream is no longer maintained; chronos-local fix]
+
 Index: git/src/preinit/main.c
 ===================================================================
 --- git.orig/src/preinit/main.c

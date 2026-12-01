@@ -1,3 +1,5 @@
+Upstream-Status: Inactive-Upstream [initng upstream is no longer maintained; chronos-local build fixes]
+
 Index: git/configure.acr
 ===================================================================
 --- git.orig/configure.acr

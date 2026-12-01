@@ -1,3 +1,5 @@
+Upstream-Status: Inappropriate [chronos-specific: dbus_event, initctl and reload modules are not used]
+
 Index: git/src/modules/Jamfile
 ===================================================================
 --- git.orig/src/modules/Jamfile

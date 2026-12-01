@@ -1,3 +1,5 @@
+Upstream-Status: Inactive-Upstream [initng upstream is no longer maintained; chronos-local fix]
+
 Index: git/src/modules/service_file/initng_service_file.c
 ===================================================================
 --- git.orig/src/modules/service_file/initng_service_file.c
