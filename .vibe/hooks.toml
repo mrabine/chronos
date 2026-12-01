@@ -1,0 +1,9 @@
+# Block dangerous git commands (force-push, push to main, merge) on bash/process_start.
+[[hooks]]
+name = "deny-dangerous-git"
+type = "pre_tool"
+match = "re:bash|process_start"
+strict = true
+# Hooks run in the project working directory: use a relative path.
+command = "./.vibe/hooks/deny-dangerous-git.sh"
+description = "Deny git push --force, push to main, git merge and gh pr merge"
