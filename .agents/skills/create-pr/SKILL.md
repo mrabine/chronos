@@ -7,7 +7,7 @@ description: Branch, commit, push and open a PR with the chronos conventions. Us
 
 **Ask the user before each of: creating the branch (propose the name), committing (show files and message), pushing (branch and remote), opening the PR (title and base).** One approval covers one action. Never merge, force-push or push to `main`.
 
-1. **Inspect**: `git status`, `git diff`, current branch. Stage nothing unrelated, nothing under `build/` or submodule directories (`poky/`, `meta-openembedded/`, etc.).
+1. **Inspect**: `git status`, `git diff`, current branch. Stage nothing unrelated, nothing under `build/` or submodule directories (`bitbake/`, `openembedded-core/`, `meta-yocto/`, `meta-openembedded/`, `meta-clang/`, `meta-dpdk/`).
 2. **Validate**: the dev loop of `AGENTS.md` "Definition of done" passed; the closing checks run only when the user says the change is ready to merge. Say what was not verified when asking.
 3. **Branch**: on `main`, `git switch -c <prefix><kebab-name>`. Stay on a suitable branch; never commit on `main`.
    - `feature/`: additions (recipe, layer, config, tool).
