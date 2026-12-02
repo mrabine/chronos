@@ -12,10 +12,10 @@ source ./meta-chronos-distro/chronos-init-build-env
 MACHINE=daytona bitbake chronos-image -c testimage
 ```
 
-Configure test suites in `conf/local.conf`:
+Add test suites in `build/conf/local.conf` (`:append` keeps the template's `unit_test`):
 
 ```bash
-TEST_SUITES = "ping ssh parselogs"
+TEST_SUITES:append = " ping ssh parselogs"
 ```
 
 Results: `build/tmp/log/oeqa/testresults.json`; detailed logs in `build/tmp/log/oeqa/`.
