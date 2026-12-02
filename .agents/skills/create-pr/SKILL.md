@@ -15,7 +15,7 @@ description: Branch, commit, push and open a PR with the chronos conventions. Us
    - `hotfix/`: small quick fix, minimal diff.
 
    Ask once if bugfix vs hotfix is unclear.
-4. **Commit**: explicit paths (no `git add -A`), one commit. Message: one capitalized imperative line, about 50 chars, no period, no body, no PR number, no trailer: `Fix kernel config for daytona`, or `Add PREEMPT-RT tuning recipe` for a new feature.
+4. **Commit**: explicit paths (no `git add -A`). Message: one capitalized imperative line, about 50 chars, no period, no body, no PR number, no trailer: `Fix kernel config for daytona`, or `Add PREEMPT-RT tuning recipe` for a new feature. A new PR starts with one commit; follow-up commits on an open PR use the same format (PRs are squash-merged, the PR title becomes the commit on `main`).
 5. **Push**: `git push -u origin <branch>`. Never rewrite pushed history; report a rejected push.
 6. **PR**: title = commit line, no body. Ask first; with `gh`: `gh pr create --base main --title "<Title>" --body ""`. Otherwise give `https://github.com/mrabine/chronos/compare/main...<branch>?expand=1`.
 7. **Report** branch, commit, machines built/tested and the link; do not claim CI is green.
