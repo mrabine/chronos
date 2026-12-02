@@ -75,6 +75,11 @@ cat <<EOMsettings > "$VSCODE_SETTINGS"
         "**/tmp*/**",
         "**/workspace/attic/**",
         "**/workspace/sources/**"
+    ],
+    "python.analysis.extraPaths": [
+        "\${workspaceFolder}/bitbake/lib",
+        "\${workspaceFolder}/openembedded-core/meta/lib",
+        "\${workspaceFolder}/meta-chronos/lib"
     ]
 }
 EOMsettings
