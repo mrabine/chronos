@@ -13,7 +13,7 @@ Default: `git diff HEAD` (staged + unstaged) plus `git status --short --untracke
 3. **PREEMPT-RT**: kernel changes keep the RT patch; no accidental removal of real-time config.
 4. **Conventions**: `AGENTS.md`.
 5. **Tests**: oeqa cases added/updated when behavior changes; suites registered; no weakened assertions.
-6. **Agent config** (`AGENTS.md`, `.agents/`, `.vibe/`): `AGENTS.md` and `.agents/` stay tool-agnostic; Vibe-specific content stays in `.vibe/`; every file stays short.
+6. **Agent config** (`AGENTS.md`, `.agents/`, `.claude/`, `CLAUDE.md`, `.vibe/`): `AGENTS.md` and `.agents/` stay tool-agnostic; Claude-specific content stays in `.claude/` and `CLAUDE.md`, Vibe-specific in `.vibe/`; `CLAUDE.md` only imports `AGENTS.md`; every file stays short.
 
 ## Output
 Findings by severity, each with `path:line`, one-sentence defect, a concrete failure scenario, and a proposed fix as a small diff (not applied). Mark **confirmed** or **plausible**; drop what you cannot ground. If nothing survives, say "No findings" with what you checked. End with a one-line verdict.
