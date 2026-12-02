@@ -26,6 +26,9 @@ SRC_URI += " \
     file://net/lo \
 "
 
+# file:// sources unpack directly into UNPACKDIR, not ${UNPACKDIR}/${BP}
+S = "${UNPACKDIR}"
+
 do_install:append() {
     install -d ${D}${sysconfdir}
     ln -snf ../run/resolv.conf ${D}${sysconfdir}/resolv.conf

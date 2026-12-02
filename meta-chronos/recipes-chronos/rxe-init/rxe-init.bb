@@ -4,6 +4,9 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384
 
 SRC_URI = "file://system/rxe"
 
+# file:// sources unpack directly into UNPACKDIR, not ${UNPACKDIR}/${BP}
+S = "${UNPACKDIR}"
+
 RDEPENDS:${PN} += "rdma-core iproute2-rdma"
 
 inherit allarch
