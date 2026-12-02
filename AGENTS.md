@@ -28,7 +28,7 @@ Build artifacts land in `build/tmp/deploy/images/<machine>/`. Test results in `b
 
 Skills in `.agents/skills/<name>/SKILL.md`: build, test, create-pr, release; `<scratchpad>` in them is a temporary directory outside the repository.
 
-Changes to `AGENTS.md` and `.agents/` keep them tool-agnostic and short; `.vibe/` is Vibe only (hooks.toml/agents TOML).
+Changes to `AGENTS.md` and `.agents/` keep them tool-agnostic and short; `.vibe/` is Vibe only (hooks.toml/agents TOML), `.claude/` and `CLAUDE.md` Claude Code only.
 
 ## Definition of done
 
