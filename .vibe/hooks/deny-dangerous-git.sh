@@ -16,7 +16,7 @@ for tok in $cmd; do
   [ "$prev1" = "git" ] && [ "$tok" = "merge" ] && has_git_merge=1
   [ "$prev2" = "gh" ] && [ "$prev1" = "pr" ] && [ "$tok" = "merge" ] && has_gh_pr_merge=1
   case "$tok" in
-    -f|--force|--force-with-lease) force=1 ;;
+    -f|--force|--force-with-lease|+*) force=1 ;;
     main|*:main|HEAD:main|refs/heads/main) to_main=1 ;;
   esac
   prev2="$prev1"; prev1="$tok"
