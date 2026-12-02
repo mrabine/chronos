@@ -14,7 +14,7 @@ git submodule update --init --recursive && git submodule status   # no leading '
 source ./meta-chronos-distro/chronos-init-build-env
 ```
 
-`build/conf/bblayers.conf` and `build/conf/local.conf` are gitignored: after a branch switch they can be stale from the other branch (e.g. `BBLAYERS` still pointing at `poky/meta`, or `EXTRA_IMAGE_FEATURES` with `debug-tweaks`). Symptom: the core layer is reported as an old series while the submodules are on HEAD's. Check both against `meta-chronos-distro/conf/templates/default/*.sample` and fix them before building.
+`build/conf/bblayers.conf` and `build/conf/local.conf` are gitignored: after a branch switch they can be stale from the other branch (e.g. `BBLAYERS` still pointing at a submodule that no longer exists on this branch, or `EXTRA_IMAGE_FEATURES` with the removed `debug-tweaks`). Symptom: the core layer is reported as an old series while the submodules are on HEAD's. Check both against `meta-chronos-distro/conf/templates/default/*.sample` and fix them before building.
 
 On `Layer ... is not compatible with the core layer` / `bb.parse has no attribute ...`: mixed release series — align `openembedded-core/`, `meta-yocto/`, `bitbake/` and the submodules on HEAD's series (`git -C <dir> checkout <series>`), then `rm -rf build/tmp build/cache` (keep `build/downloads` and `build/sstate-cache`).
 
