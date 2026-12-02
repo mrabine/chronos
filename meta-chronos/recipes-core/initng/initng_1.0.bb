@@ -24,6 +24,7 @@ SRC_URI += " \
     file://sanitize-stdio.patch \
     file://fix-fmon.patch \
     file://fix-any.patch \
+    file://fix-header-guard.patch \
     file://default \
 "
 

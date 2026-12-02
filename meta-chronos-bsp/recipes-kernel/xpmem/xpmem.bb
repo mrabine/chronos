@@ -8,7 +8,9 @@ DEPENDS += "autoconf-native automake-native libtool-native"
 inherit module
 
 SRC_URI = "git://github.com/hpc/xpmem;branch=master;protocol=https"
-SRCREV = "3bcab55479489fdd93847fa04c58ab16e9c0b3fd"
+SRC_URI += "file://fix-missing-prototypes.patch"
+# 8ef21a8: upstream fix for linux 6.9+ (pmd_large/pud_large renamed to pmd_leaf/pud_leaf)
+SRCREV = "8ef21a81de33397352c9d8973b0d3102c84c139a"
 
 S = "${UNPACKDIR}/${BP}/kernel"
 

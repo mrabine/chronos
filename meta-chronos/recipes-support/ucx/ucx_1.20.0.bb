@@ -20,6 +20,10 @@ EXTRA_OECONF = "\
     --disable-static \
 "
 
+# GCC 14+ promotes new warnings (discarded-qualifiers, format-truncation, ...)
+# to errors under UCX's -Werror; keep them as plain warnings
+CFLAGS:append = " -Wno-error"
+
 PACKAGECONFIG ??= "verbs rdmacm xpmem cma mt"
 
 PACKAGECONFIG[verbs] = "--with-verbs=${STAGING_DIR_TARGET}/usr,--without-verbs,rdma-core"
