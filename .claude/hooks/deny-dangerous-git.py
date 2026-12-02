@@ -45,7 +45,7 @@ def check_git(args):
         deny("force-push is forbidden")
     if any(r == "main" or r.endswith(":main") or r.endswith("refs/heads/main") for r in refs):
         deny("push to main is forbidden")
-    if len(refs) < 2:
+    if len(refs) < 2 or any(r in ("HEAD", "@") for r in refs[1:]):
         branch = subprocess.run(["git", "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
         if branch == "main":
             deny("push from main is forbidden")
