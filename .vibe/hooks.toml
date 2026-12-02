@@ -7,5 +7,5 @@ strict = true
 # Hooks run in the project working directory: use a relative path.
 # Fail open when the script is absent (e.g. on a branch without .vibe/),
 # otherwise every shell call is denied and the session is stuck.
-command = "if [ -x ./.vibe/hooks/deny-dangerous-git.sh ]; then ./.vibe/hooks/deny-dangerous-git.sh; else exit 0; fi"
+command = "if [ -f ./.vibe/hooks/deny-dangerous-git.py ]; then python3 ./.vibe/hooks/deny-dangerous-git.py; else exit 0; fi"
 description = "Deny git push --force, push to main, git merge and gh pr merge"
