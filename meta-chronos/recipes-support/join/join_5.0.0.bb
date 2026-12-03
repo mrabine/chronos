@@ -6,7 +6,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=6729a3345f87d7fb915f8b3fe076c569"
 
 SRC_URI = "git://github.com/joinframework/join;branch=main;protocol=https"
-SRCREV = "3a3d0a2beeffe55e54198bf887df2867adb50243"
+SRCREV = "188d0f16c84a245365a1520027c6a241a976881d"
 
 inherit cmake pkgconfig unittest
 

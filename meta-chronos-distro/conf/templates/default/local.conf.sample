@@ -135,7 +135,16 @@ EXTRA_IMAGE_FEATURES ?= "allow-empty-password allow-root-login empty-root-passwo
 TEST_SUITES ?= " \
     unit_test \
 "
+
 #
 # You can set (or append) test case you want to be skipped by testimage to
 TEST_CASES_SKIP ?= " \
+"
+
+# daytona runs in QEMU without KVM: the emulated CPU has no invariant TSC,
+# which join's rdtsc tests require
+TEST_CASES_SKIP:daytona ?= " \
+    unit_test.join.test_rdtsc.gtest \
+    unit_test.join.test_rdtsc_stats.gtest \
+    unit_test.join.test_rdtsc_wheel.gtest \
 "

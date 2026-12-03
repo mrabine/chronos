@@ -3,6 +3,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:${THISDIR}/${PN}:"
 SRC_URI += " \
     file://klogd.cfg \
     file://brctl.cfg \
+    file://ifconfig.cfg \
     file://modinfo.cfg \
     file://lspci.cfg \
     file://lsusb.cfg \
