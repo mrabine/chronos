@@ -66,7 +66,7 @@ FEATURE_PACKAGES_chronos-debug = "chronos-debug"
 TOOLCHAIN_TARGET_TASK += "packagegroup-chronos-sdk-target"
 
 # make sure binaries needed are added to the SDK
-TOOLCHAIN_HOST_TASK += "packagegroup-chronos-sdk-host"
+TOOLCHAIN_HOST_TASK += "nativesdk-packagegroup-chronos-sdk-host"
 
 # image rootfs size
 IMAGE_ROOTFS_SIZE = "131072"
