@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**chronos**: Yocto-based Linux distribution with a PREEMPT-RT patched kernel for real-time applications. Layers: `meta-chronos`, `meta-chronos-bsp`, `meta-chronos-distro`; machines `daytona` (x86_64) and `tank` (ARM64).
+**chronos**: Yocto-based Linux distribution with a PREEMPT_RT real-time kernel (mainline since 6.18) for real-time applications. Layers: `meta-chronos`, `meta-chronos-bsp`, `meta-chronos-distro`; machines `daytona` (x86_64) and `tank` (ARM64).
 
 ## Build and test
 
@@ -28,7 +28,7 @@ Build artifacts land in `build/tmp/deploy/images/<machine>/`. Test results in `b
 
 Skills in `.agents/skills/<name>/SKILL.md`: build, test, create-pr, release; `<scratchpad>` in them is a temporary directory outside the repository.
 
-Changes to `AGENTS.md` and `.agents/` keep them tool-agnostic and short; `.vibe/` is Vibe only (hooks.toml/agents TOML).
+Changes to `AGENTS.md` and `.agents/` keep them tool-agnostic and short; `.vibe/` is Vibe only (hooks.toml/agents TOML), `.claude/` and `CLAUDE.md` Claude Code only.
 
 ## Definition of done
 
@@ -46,4 +46,4 @@ Report machines built, test results and README status; never call a partial pass
 - Yocto conventions: recipes in `meta-chronos*/recipes-*/`, classes in `meta-chronos*/classes/`, conf in `meta-chronos*/conf/`. Follow the neighbouring recipe's style (SRC_URI, do_install, FILES, PACKAGES).
 - Prefer existing classes (`image`, `kernel`, `features`) over custom shell; keep recipes minimal and declarative.
 - Ask before any state-changing git command (except `<scratchpad>` worktrees) and each PR (skill `create-pr`); read-only ones are fine. Never force-push, push to `main` or merge.
-- Never edit `build/` or `poky/` submodules directly.
+- Never edit `build/` or submodule directories (`bitbake/`, `openembedded-core/`, `meta-yocto/`, `meta-openembedded/`, `meta-clang/`, `meta-dpdk/`) directly.

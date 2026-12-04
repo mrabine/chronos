@@ -10,8 +10,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=eb723b61539feef013de476e68b5c50a"
 SRC_URI = "git://github.com/radareorg/acr.git;branch=master;protocol=https"
 SRCREV = "ac9f0d400a6152d04fa30cffea2c79c29ab156cd"
 
-S = "${WORKDIR}/git"
-
 inherit autotools native
 
 do_install() {

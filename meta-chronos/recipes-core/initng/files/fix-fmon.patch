@@ -1,3 +1,5 @@
+Upstream-Status: Inactive-Upstream [initng upstream is no longer maintained; chronos-local fix]
+
 Index: git/src/modules/fmon/initng_fmon.c
 ===================================================================
 --- git.orig/src/modules/fmon/initng_fmon.c

@@ -1,0 +1,22 @@
+Upstream-Status: Inactive-Upstream [chronos-local fix: kernel 6.18 enables -Werror=missing-prototypes for modules]
+
+--- a/xpmem_main.c
++++ b/xpmem_main.c
+@@ -395,7 +395,7 @@
+ /*
+  * Initialize the XPMEM driver.
+  */
+-int __init
++static int __init
+ xpmem_init(void)
+ {
+ 	int i, ret;
+@@ -465,7 +465,7 @@
+ /*
+  * Remove the XPMEM driver from the system.
+  */
+-void __exit
++static void __exit
+ xpmem_exit(void)
+ {
+ 	kfree(xpmem_my_part);

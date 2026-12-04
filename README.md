@@ -1,10 +1,10 @@
 # chronos
 
-A Yocto-based Linux distribution featuring a PREEMPT-RT patched kernel for real-time applications.
+A Yocto-based Linux distribution featuring a PREEMPT_RT real-time kernel for real-time applications.
 
 ## Overview
 
-Chronos is a custom Linux distribution built with the Yocto Project, designed for real-time performance with a PREEMPT-RT kernel patch. It supports multiple hardware platforms and provides a minimal, optimized system for embedded and real-time applications.
+Chronos is a custom Linux distribution built with the Yocto Project **6.0 (Wrynose)**, designed for real-time performance with a Linux 6.18 `PREEMPT_RT` kernel. It supports multiple hardware platforms and provides a minimal, optimized system for embedded and real-time applications.
 
 ## Table of contents
 
@@ -24,8 +24,8 @@ Chronos is a custom Linux distribution built with the Yocto Project, designed fo
 
 ### System Requirements
 
-- Ubuntu 20.04 LTS or newer (recommended)
-- At least 50GB of free disk space
+- Ubuntu 22.04 LTS or newer (24.04 LTS recommended) — BitBake 2.18 requires Python 3.9 or newer
+- At least 50GB of free disk space (100GB+ recommended for full builds)
 - Minimum 8GB RAM (16GB recommended)
 - Multi-core processor for faster builds
 
@@ -40,13 +40,7 @@ sudo apt update && sudo apt upgrade -y
 Install required build tools:
 
 ```bash
-sudo apt install build-essential chrpath cpio diffstat file gawk lz4 tmux zstd iptables python3-setuptools python3-venv
-```
-
-Create a Python virtual environment:
-
-```bash
-python3 -m venv venv
+sudo apt install build-essential chrpath cpio diffstat file gawk git iputils-ping libacl1 locales lz4 socat texinfo tmux unzip wget xz-utils zstd iptables python3 python3-git python3-jinja2 python3-pexpect python3-pip python3-setuptools python3-subunit
 ```
 
 ## Repository Setup
@@ -68,6 +62,19 @@ Move to chronos directory:
 ```bash
 cd chronos
 ```
+
+### Submodules
+
+Since the migration to Yocto **6.0 (Wrynose)**, the monolithic `poky` repository is no longer used. Chronos pins the release through the following submodules:
+
+| Submodule | Branch | Role |
+|-----------|--------|------|
+| `bitbake` | `2.18` | BitBake build tool |
+| `openembedded-core` | `wrynose` | OpenEmbedded-Core layer (`meta`) |
+| `meta-yocto` | `wrynose` | Reference distro (`meta-yocto/meta-poky`) and Yocto BSP layers |
+| `meta-openembedded` | `wrynose` | OpenEmbedded community layers |
+| `meta-clang` | `wrynose` | Clang/LLVM toolchain |
+| `meta-dpdk` | `wrynose` | DPDK recipes |
 
 ## Build Environment
 
@@ -137,8 +144,8 @@ Flash the image to your target device using tools like:
 Example using dd:
 
 ```bash
-sudo dd if=build/tmp/deploy/images/daytona/chronos-image-daytona.wic \
-        of=/dev/sdX bs=4M status=progress && sync
+gunzip -c build/tmp/deploy/images/daytona/chronos-image-daytona.rootfs.ext4.gz \
+    | sudo dd of=/dev/sdX bs=4M status=progress && sync
 ```
 
 > [!WARNING]
@@ -207,6 +214,16 @@ meta-chronos/lib/oeqa/runtime/cases/mytest.py
 ```
 
 ## Debugging
+
+### Debug Image Features
+
+Development images ship with passwordless root access and post-install logging, enabled through `EXTRA_IMAGE_FEATURES` in `conf/local.conf`. These features replace `debug-tweaks`, which was removed in Wrynose:
+
+- `empty-root-password` / `allow-empty-password` — the root account has an empty password
+- `allow-root-login` — root can log in (e.g. over SSH)
+- `post-install-logging` — output of post-install scripts is logged
+
+Release builds strip these features with `EXTRA_IMAGE_FEATURES:remove` (see `.github/workflows/build.yml`).
 
 ### Setting Up Development Tools
 
@@ -280,7 +297,9 @@ bitbake -g chronos-image
 - [Yocto Project Overview and Concepts Manual](https://docs.yoctoproject.org/overview-manual/index.html) - Understanding Yocto concepts
 - [Yocto Project Development Tasks Manual](https://docs.yoctoproject.org/dev-manual/index.html) - Common development tasks
 - [Yocto Project Test Environment Manual](https://docs.yoctoproject.org/test-manual/index.html) - Testimage framework documentation
-- [BitBake User Manual](https://docs.yoctoproject.org/bitbake/index.html) - BitBake build tool reference
+- [Yocto Project 6.0 (Wrynose) release notes](https://docs.yoctoproject.org/6.0/migration-guides/release-6.0.html) - What's new in the Yocto release Chronos is based on
+- [Yocto Project 6.0 migration guide](https://docs.yoctoproject.org/migration-guides/migration-6.0.html) - Changes required when moving to Wrynose
+- [BitBake 2.18 User Manual](https://docs.yoctoproject.org/bitbake/2.18/index.html) - BitBake build tool reference (version pinned by Chronos)
 
 ### Layer Resources
 

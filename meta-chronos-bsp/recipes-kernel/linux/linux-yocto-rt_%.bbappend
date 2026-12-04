@@ -38,8 +38,8 @@ SRC_URI += " \
 do_add_dts() {
     mkdir -p ${S}/arch/${ARCH}/boot/dts/chronos/
 
-    #cp ${WORKDIR}/<file1>.dts ${S}/arch/${ARCH}/boot/dts/chronos/
-    #cp ${WORKDIR}/<file2>.dts ${S}/arch/${ARCH}/boot/dts/chronos/
+    #cp ${UNPACKDIR}/<file1>.dts ${S}/arch/${ARCH}/boot/dts/chronos/
+    #cp ${UNPACKDIR}/<file2>.dts ${S}/arch/${ARCH}/boot/dts/chronos/
 }
 
 addtask add_dts after do_patch before do_configure

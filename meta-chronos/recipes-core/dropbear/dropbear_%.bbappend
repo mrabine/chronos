@@ -21,10 +21,10 @@ do_install:append() {
     chmod 0644 ${D}${sysconfdir}/nologin
 
     install -d ${D}${initng_service_dir}
-    install -m 0755 ${WORKDIR}/service/genkey ${D}${initng_service_dir}/genkey
+    install -m 0755 ${UNPACKDIR}/service/genkey ${D}${initng_service_dir}/genkey
 
     install -d ${D}${initng_daemon_dir}
-    install -m 0755 ${WORKDIR}/daemon/dropbear ${D}${initng_daemon_dir}/dropbear
+    install -m 0755 ${UNPACKDIR}/daemon/dropbear ${D}${initng_daemon_dir}/dropbear
 }
 
 inherit initng

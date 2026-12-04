@@ -13,9 +13,6 @@ HOSTTOOLS += "ip ping ps scp ssh"
 # drop native language support
 USE_NLS = "no"
 
-# make log dir volatile
-VOLATILE_LOG_DIR = "yes"
-
 # disable the hash equivalence server
 BB_SIGNATURE_HANDLER = "OEBasicHash"
 BB_HASHSERVE = ""
@@ -31,6 +28,7 @@ USERADDEXTENSION = "useradd-staticids"
 USERADD_UID_TABLES += "files/static-passwd"
 USERADD_GID_TABLES += "files/static-group"
 
-# icecream distributed compile support
-INHERIT_DISTRO:append = " icecc"
-ICECC_DISABLED ??= "1"
+# recipes not used by chronos: conserver's USERADD_PACKAGES resolves empty
+# without systemd, which is a fatal useradd error in wrynose
+BBMASK += "/recipes-connectivity/conserver/"
+BBMASK += "/recipes-connectivity/freeradius/"

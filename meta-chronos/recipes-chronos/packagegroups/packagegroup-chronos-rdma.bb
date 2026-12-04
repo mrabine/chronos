@@ -4,7 +4,6 @@ LICENSE = "MIT"
 inherit packagegroup
 
 RDEPENDS:${PN}:append = " \
-    kernel-module-crc32-generic \
     kernel-module-ip6-udp-tunnel \
     kernel-module-udp-tunnel \
     kernel-module-rdma-rxe \

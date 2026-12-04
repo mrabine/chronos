@@ -6,7 +6,7 @@ if [ -z "$CHRONOSROOT" ]; then
 fi
 
 if [ -z "$OEROOT" ]; then
-    OEROOT="$CHRONOSROOT/../poky"
+    OEROOT="$CHRONOSROOT/../openembedded-core"
     OEROOT=$(realpath "$OEROOT")
 fi
 

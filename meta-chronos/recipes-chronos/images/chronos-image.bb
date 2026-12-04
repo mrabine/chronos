@@ -7,7 +7,7 @@ inherit image chronos-rootfs-postcommands chronos-testimage
 addtask do_generate_package_index before do_image_qa after do_rootfs
 
 python do_generate_package_index() {
-    from oe.rootfs import generate_index_files
+    from oe.package_manager import generate_index_files
     generate_index_files(d)
 }
 
@@ -66,7 +66,7 @@ FEATURE_PACKAGES_chronos-debug = "chronos-debug"
 TOOLCHAIN_TARGET_TASK += "packagegroup-chronos-sdk-target"
 
 # make sure binaries needed are added to the SDK
-TOOLCHAIN_HOST_TASK += "packagegroup-chronos-sdk-host"
+TOOLCHAIN_HOST_TASK += "nativesdk-packagegroup-chronos-sdk-host"
 
 # image rootfs size
 IMAGE_ROOTFS_SIZE = "131072"

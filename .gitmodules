@@ -1,16 +1,24 @@
-[submodule "poky"]
-	path = poky
-	url = https://github.com/yoctoproject/poky.git
-	branch = scarthgap
+[submodule "bitbake"]
+	path = bitbake
+	url = https://github.com/openembedded/bitbake.git
+	branch = 2.18
+[submodule "openembedded-core"]
+	path = openembedded-core
+	url = https://github.com/openembedded/openembedded-core.git
+	branch = wrynose
+[submodule "meta-yocto"]
+	path = meta-yocto
+	url = https://github.com/yoctoproject/meta-yocto.git
+	branch = wrynose
 [submodule "meta-openembedded"]
 	path = meta-openembedded
 	url = https://github.com/openembedded/meta-openembedded.git
-	branch = scarthgap
-[submodule "meta-dpdk"]
-	path = meta-dpdk
-	url = https://git.yoctoproject.org/meta-dpdk
-	branch = scarthgap
+	branch = wrynose
 [submodule "meta-clang"]
 	path = meta-clang
 	url = https://github.com/kraj/meta-clang
-	branch = scarthgap
+	branch = wrynose
+[submodule "meta-dpdk"]
+	path = meta-dpdk
+	url = https://git.yoctoproject.org/meta-dpdk
+	branch = wrynose

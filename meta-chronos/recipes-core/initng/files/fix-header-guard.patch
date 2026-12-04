@@ -1,0 +1,15 @@
+Upstream-Status: Inactive-Upstream [initng upstream is no longer maintained; fix header guard typo flagged by -Werror=header-guard on GCC 14+]
+
+Index: git/include/initng/depend.h
+===================================================================
+--- git.orig/include/initng/depend.h
++++ git/include/initng/depend.h
+@@ -18,7 +18,7 @@
+  */
+ 
+ 
+-#ifndef INTING_DEPEND_H
++#ifndef INITNG_DEPEND_H
+ #define INITNG_DEPEND_H
+ 
+ /* dependecy checkings */

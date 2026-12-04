@@ -10,10 +10,13 @@ SRC_URI[sha256sum] = "ace6b227c1a9985934fd13c9c0ae4f7ff44171c6ded8b83bb3da75e6ef
 
 inherit native
 
+CC:append = " -std=gnu89"
+CLEANBROKEN = "1"
+
 EXTRA_OEMAKE += " 'CC=${CC}' LOCATE_TARGET=./bin.${HOST_SYS}"
-AR += "ru"
 
 do_compile() {
+    export AR="${AR} ru"
     oe_runmake
 }
 

@@ -15,3 +15,4 @@ QB_CMDLINE_IP_TAP:tank = "ip=192.168.7.@CLIENT@::192.168.7.@GATEWAY@:255.255.255
 
 QB_MEM = "-m 2048"
 QB_OPT_APPEND = "-rtc base=utc,clock=host"
+QB_DEFAULT_FSTYPE = "ext4"
